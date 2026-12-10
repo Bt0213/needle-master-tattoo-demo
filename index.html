@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Needle Master Tattoo — premium tattoo studio demo in Cuttack, Odisha." />
+  <title>Needle Master Tattoo | Make Your Mark</title>
+  <style>
+    :root {
+      --black: #090909;
+      --soft-black: #111111;
+      --panel: #171717;
+      --line: #2d2d2d;
+      --white: #f4f2ef;
+      --muted: #a3a09d;
+      --red: #c51624;
+      --red-dark: #8e101a;
+      --max-width: 1240px;
+      --radius: 2px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    body.no-scroll { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button { font: inherit; }
+    .container { width: min(calc(100% - 40px), var(--max-width)); margin: 0 auto; }
+
+    .demo-bar {
+      background: var(--red);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      padding: 9px 16px;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .site-header {
+      background: rgba(9, 9, 9, .94);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+    }
+    .nav-wrap {
+      align-items: center;
+      display: flex;
+      justify-content: space-between;
+      min-height: 76px;
+    }
+    .brand { align-items: center; display: flex; gap: 11px; }
+    .brand-mark {
+      align-items: center;
+      background: var(--red);
+      color: #fff;
+      display: grid;
+      font-size: .78rem;
+      font-weight: 900;
+      height: 35px;
+      letter-spacing: -.05em;
+      place-items: center;
+      transform: rotate(-8deg);
+      width: 35px;
+    }
+    .brand-copy { font-size: .86rem; font-weight: 900; letter-spacing: .08em; line-height: 1.05; text-transform: uppercase; }
+    .brand-copy span { color: var(--red); display: block; font-size: .62rem; letter-spacing: .2em; margin-top: 4px; }
+    .menu-toggle { background: none; border: 0; color: var(--white); cursor: pointer; display: block; padding: 9px; }
+    .menu-toggle span { background: var(--white); display: block; height: 2px; margin: 5px 0; width: 25px; }
+    .nav-links {
+      background: var(--soft-black);
+      display: none;
+      left: 0;
+      padding: 17px 20px 22px;
+      position: absolute;
+      top: 76px;
+      width: 100%;
+    }
+    .nav-links.open { display: block; }
+    .nav-links a { display: block; font-size: .8rem; font-weight: 800; letter-spacing: .12em; padding: 13px 0; text-transform: uppercase; }
+    .nav-links a:hover { color: var(--red); }
+    .nav-cta { background: var(--red); margin-top: 7px; padding: 13px 15px !important; text-align: center; }
+
+    .hero {
+      align-items: flex-end;
+      background: linear-gradient(90deg, rgba(0,0,0,.84) 0%, rgba(0,0,0,.48) 55%, rgba(0,0,0,.3) 100%), url('https://images.unsplash.com/photo-1542727365-19732a80dcfd?auto=format&fit=crop&w=1800&q=85') center/cover;
+      display: flex;
+      min-height: 650px;
+      padding: 86px 0 72px;
+      position: relative;
+    }
+    .hero::after { background: linear-gradient(transparent, var(--black)); bottom: 0; content: ''; height: 100px; left: 0; position: absolute; width: 100%; }
+    .hero-content { max-width: 680px; position: relative; z-index: 1; }
+    .eyebrow { color: var(--red); font-size: .72rem; font-weight: 900; letter-spacing: .2em; margin-bottom: 18px; text-transform: uppercase; }
+    h1 { font-size: clamp(3.7rem, 16vw, 8.5rem); letter-spacing: -.08em; line-height: .82; max-width: 700px; text-transform: uppercase; }
+    .hero-copy { color: #d5d1cd; font-size: 1rem; margin: 27px 0 28px; max-width: 530px; }
+    .button-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button { align-items: center; border: 1px solid var(--red); display: inline-flex; font-size: .74rem; font-weight: 900; justify-content: center; letter-spacing: .12em; min-height: 49px; padding: 0 20px; text-transform: uppercase; transition: .2s ease; }
+    .button.primary { background: var(--red); }
+    .button:hover { background: #fff; border-color: #fff; color: #000; transform: translateY(-2px); }
+    .button.outline { background: transparent; border-color: #777; }
+
+    section { padding: 86px 0; }
+    .section-heading { align-items: flex-end; display: flex; gap: 20px; justify-content: space-between; margin-bottom: 36px; }
+    .section-label { color: var(--red); font-size: .68rem; font-weight: 900; letter-spacing: .2em; text-transform: uppercase; }
+    h2 { font-size: clamp(2.2rem, 8vw, 4.4rem); letter-spacing: -.06em; line-height: .92; margin-top: 9px; text-transform: uppercase; }
+    .section-intro { color: var(--muted); font-size: .95rem; max-width: 390px; }
+
+    .services { background: var(--soft-black); }
+    .service-grid { display: grid; gap: 1px; grid-template-columns: repeat(2, 1fr); }
+    .service-card { background: var(--panel); border-left: 2px solid transparent; padding: 26px 19px; transition: .2s ease; }
+    .service-card:hover { border-left-color: var(--red); background: #1e1e1e; }
+    .service-number { color: var(--red); font-size: .72rem; font-weight: 900; letter-spacing: .1em; }
+    .service-card h3 { font-size: 1rem; margin: 35px 0 9px; text-transform: uppercase; }
+    .service-card p { color: var(--muted); font-size: .82rem; }
+
+    .gallery-grid { display: grid; gap: 9px; grid-template-columns: repeat(2, 1fr); }
+    .gallery-item { aspect-ratio: 1 / 1.18; background: var(--panel); cursor: pointer; overflow: hidden; position: relative; }
+    .gallery-item:nth-child(3n) { aspect-ratio: 1 / 1.48; }
+    .gallery-item img { height: 100%; object-fit: cover; transition: transform .45s ease, filter .45s ease; width: 100%; }
+    .gallery-item::after { border: 1px solid rgba(255,255,255,.75); content: '+'; font-size: 1.6rem; height: 42px; line-height: 38px; opacity: 0; position: absolute; right: 14px; text-align: center; top: 14px; transform: translateY(-7px); transition: .25s ease; width: 42px; }
+    .gallery-item:hover img { filter: brightness(.7); transform: scale(1.05); }
+    .gallery-item:hover::after { opacity: 1; transform: translateY(0); }
+
+    .about { background: var(--soft-black); }
+    .about-grid { display: grid; gap: 38px; }
+    .about-image { aspect-ratio: 1 / 1; background: url('https://images.unsplash.com/photo-1598373182133-52452f7691ef?auto=format&fit=crop&w=1000&q=85') center/cover; }
+    .about-copy { color: #cbc7c3; font-size: 1.03rem; }
+    .about-copy p + p { margin-top: 19px; }
+    .quote { border-left: 3px solid var(--red); color: #fff; font-size: 1.45rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; margin-top: 30px; padding-left: 18px; }
+
+    .contact-grid { display: grid; gap: 11px; }
+    .contact-card { border: 1px solid var(--line); padding: 23px; }
+    .contact-card:hover { border-color: var(--red); }
+    .contact-card small { color: var(--red); display: block; font-size: .65rem; font-weight: 900; letter-spacing: .17em; margin-bottom: 9px; text-transform: uppercase; }
+    .contact-card strong { font-size: 1rem; }
+    .contact-card p { color: var(--muted); font-size: .86rem; margin-top: 5px; }
+
+    footer { border-top: 1px solid var(--line); padding: 30px 0 88px; }
+    .footer-wrap { align-items: center; display: flex; flex-wrap: wrap; gap: 22px; justify-content: space-between; }
+    .footer-note { color: var(--muted); font-size: .75rem; }
+    .socials { display: flex; gap: 17px; }
+    .socials a { color: var(--muted); font-size: .72rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+    .socials a:hover { color: var(--red); }
+    .bottom-demo { background: #0e0e0e; border-top: 1px solid var(--red); bottom: 0; color: #fff; font-size: .67rem; font-weight: 800; left: 0; letter-spacing: .1em; padding: 12px 15px; position: fixed; text-align: center; text-transform: uppercase; width: 100%; z-index: 18; }
+
+    .lightbox { align-items: center; background: rgba(0,0,0,.94); display: none; inset: 0; justify-content: center; padding: 30px 20px; position: fixed; z-index: 30; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-height: 86vh; max-width: min(94vw, 800px); object-fit: contain; }
+    .lightbox-close { background: var(--red); border: 0; color: #fff; cursor: pointer; font-size: 1.8rem; height: 43px; line-height: 1; position: absolute; right: 18px; top: 18px; width: 43px; }
+    .lightbox-caption { bottom: 23px; color: #fff; font-size: .7rem; font-weight: 900; left: 0; letter-spacing: .16em; position: absolute; text-align: center; text-transform: uppercase; width: 100%; }
+
+    @media (min-width: 700px) {
+      .container { width: min(calc(100% - 72px), var(--max-width)); }
+      .menu-toggle { display: none; }
+      .nav-links { align-items: center; background: transparent; display: flex; gap: 23px; padding: 0; position: static; width: auto; }
+      .nav-links a { font-size: .66rem; padding: 0; }
+      .nav-cta { margin: 0; padding: 12px 14px !important; }
+      .hero { min-height: 720px; }
+      .service-grid { grid-template-columns: repeat(3, 1fr); }
+      .gallery-grid { grid-template-columns: repeat(4, 1fr); }
+      .gallery-item:nth-child(1), .gallery-item:nth-child(6) { grid-row: span 2; aspect-ratio: auto; }
+      .gallery-item:nth-child(3n) { aspect-ratio: 1 / 1.18; }
+      .about-grid { align-items: center; grid-template-columns: .85fr 1.15fr; }
+      .about-image { margin-left: 12%; }
+      .contact-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (min-width: 1050px) {
+      .nav-links { gap: 30px; }
+      .hero { min-height: 760px; }
+      .hero-copy { font-size: 1.08rem; }
+      .gallery-grid { gap: 12px; grid-template-columns: repeat(5, 1fr); }
+      .gallery-item:nth-child(1), .gallery-item:nth-child(6) { grid-row: span 2; }
+      section { padding: 115px 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ================= EDITABLE BUSINESS DETAILS =================
+       Change the values below to update the demo website quickly.
+       WhatsApp number must include country code in the link: 91 + 8594822012.
+  ================================================================== -->
+  <script>
+    const BUSINESS = {
+      name: 'NEEDLE MASTER TATTOO',
+      whatsappNumber: '918594822012',
+      whatsappMessage: 'Hi Needle Master Tattoo, I would like to enquire about getting a tattoo.',
+      instagramUrl: 'https://www.instagram.com/needle_master_tattoo/',
+      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Needle+Master+Tattoo+Cuttack+Odisha',
+      location: 'Cuttack, Odisha'
+    };
+  </script>
+
+  <div class="demo-bar">Demo Website - Made for Needle Master Tattoo</div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="Needle Master Tattoo home">
+        <span class="brand-mark">NM</span>
+        <span class="brand-copy">Needle Master<span>Tattoo Studio</span></span>
+      </a>
+      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-cta whatsapp-link" href="#">WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <div class="eyebrow">Cuttack's private tattoo studio</div>
+        <h1>Make<br>Your Mark.</h1>
+        <p class="hero-copy">Intentional ink for people who refuse to blend in. From the first sketch to the final needle stroke, every piece is made to belong to you.</p>
+        <div class="button-row">
+          <a class="button primary whatsapp-link" href="#">Enquire on WhatsApp</a>
+          <a class="button outline" href="#gallery">Explore Gallery</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-heading">
+          <div><div class="section-label">What we do</div><h2>Built to<br>last.</h2></div>
+          <p class="section-intro">Clean technique. Thoughtful design. A calm, private studio experience from consultation to aftercare.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card"><span class="service-number">01 / 06</span><h3>Fine Line</h3><p>Delicate, precise and understated pieces with exceptional detail.</p></article>
+          <article class="service-card"><span class="service-number">02 / 06</span><h3>Blackwork</h3><p>Bold graphic compositions built from confident black ink.</p></article>
+          <article class="service-card"><span class="service-number">03 / 06</span><h3>Realism</h3><p>Portraits, animals and objects rendered with depth and character.</p></article>
+          <article class="service-card"><span class="service-number">04 / 06</span><h3>Traditional</h3><p>Timeless shapes, saturated colour and classic tattoo attitude.</p></article>
+          <article class="service-card"><span class="service-number">05 / 06</span><h3>Custom Tattoos</h3><p>A one-off design developed around your story and your skin.</p></article>
+          <article class="service-card"><span class="service-number">06 / 06</span><h3>Cover-ups</h3><p>Smart composition and expert layering to give old ink a new life.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery" id="gallery">
+      <div class="container">
+        <div class="section-heading">
+          <div><div class="section-label">Selected work</div><h2>Ink<br>stories.</h2></div>
+          <p class="section-intro">A small look at the kind of work we love making. Tap any piece to view it larger.</p>
+        </div>
+        <div class="gallery-grid">
+          <button class="gallery-item" aria-label="Open tattoo photograph 1"><img src="https://images.unsplash.com/photo-1590246814883-57c511f7c5c0?auto=format&fit=crop&w=900&q=85" alt="Black and grey tattoo detail" /></button>
+          <button class="gallery-item" aria-label="Open tattoo photograph 2"><img src="https://images.unsplash.com/photo-1568515045052-f9a854d70bfd?auto=format&fit=crop&w=900&q=85" alt="Fine line tattoo detail" /></button>
+          <button class="gallery-item" aria-label="Open tattoo photograph 3"><img src="https://images.unsplash.com/photo-1565058379802-bbe93b2f703a?auto=format&fit=crop&w=900&q=85" alt="Traditional tattoo detail" /></button>
+          <button class="gallery-item" aria-label="Open tattoo photograph 4"><img src="https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?auto=format&fit=crop&w=900&q=85" alt="Blackwork tattoo detail" /></button>
+          <button class="gallery-item" aria-label="Open tattoo photograph 5"><img src="https://images.unsplash.com/photo-1598373182133-52452f7691ef?auto=format&fit=crop&w=900&q=85" alt="Tattoo artist at work" /></button>
+          <button class="gallery-item" aria-label="Open tattoo photograph 6"><img src="https://images.unsplash.com/photo-1542727365-19732a80dcfd?auto=format&fit=crop&w=900&q=85" alt="Large tattoo composition" /></button>
+          <button class="gallery-item" aria-label="Open tattoo photograph 7"><img src="https://images.unsplash.com/photo-1552627019-947c378f6c26?auto=format&fit=crop&w=900&q=85" alt="Tattoo studio detail" /></button>
+          <button class="gallery-item" aria-label="Open tattoo photograph 8"><img src="https://images.unsplash.com/photo-1597861403918-1a7b3e1d9d8d?auto=format&fit=crop&w=900&q=85" alt="Ornamental tattoo detail" /></button>
+          <button class="gallery-item" aria-label="Open tattoo photograph 9"><img src="https://images.unsplash.com/photo-1530103862676-de8c9deBAD1d?auto=format&fit=crop&w=900&q=85" alt="Tattooed arm detail" /></button>
+          <button class="gallery-item" aria-label="Open tattoo photograph 10"><img src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=900&q=85" alt="Detailed ink artwork" /></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <div class="about-image" role="img" aria-label="Tattoo artist working in the studio"></div>
+        <div>
+          <div class="section-label">The studio</div>
+          <h2>More than<br>just ink.</h2>
+          <div class="about-copy">
+            <p>Needle Master Tattoo is a Cuttack-based private studio for considered, high-quality tattoo work. We believe your tattoo should feel personal before it ever touches your skin.</p>
+            <p>Our approach is collaborative and unhurried: listen first, draw with intention, then tattoo with patience. No templates. No shortcuts. Just work that looks like you.</p>
+          </div>
+          <div class="quote">“Your skin. Your story. Our craft.”</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="section-heading">
+          <div><div class="section-label">Start a conversation</div><h2>Let's make<br>something.</h2></div>
+          <p class="section-intro">Tell us what you have in mind, share your reference images and we’ll take it from there.</p>
+        </div>
+        <div class="contact-grid">
+          <a class="contact-card whatsapp-link" href="#"><small>WhatsApp enquiry</small><strong>85948 22012</strong><p>Message us for availability and pricing.</p></a>
+          <a class="contact-card" href="https://www.instagram.com/needle_master_tattoo/" target="_blank" rel="noopener"><small>Follow the work</small><strong>@needle_master_tattoo</strong><p>See recent pieces and studio updates.</p></a>
+          <a class="contact-card" href="https://www.google.com/maps/search/?api=1&query=Needle+Master+Tattoo+Cuttack+Odisha" target="_blank" rel="noopener"><small>Find the studio</small><strong>Cuttack, Odisha</strong><p>Open the location in Google Maps.</p></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-wrap">
+      <div><div class="brand-copy">Needle Master<span>Tattoo Studio</span></div><p class="footer-note">© 2025 Needle Master Tattoo. All rights reserved.</p></div>
+      <div class="socials"><a href="https://www.instagram.com/needle_master_tattoo/" target="_blank" rel="noopener">Instagram</a><a class="whatsapp-link" href="#">WhatsApp</a><a href="#home">Back to top</a></div>
+    </div>
+  </footer>
+
+  <div class="bottom-demo">This is a demo. Full website will be unlocked after payment.</div>
+
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Expanded gallery image">
+    <button class="lightbox-close" aria-label="Close image preview">×</button>
+    <img src="" alt="Expanded tattoo photograph" />
+    <div class="lightbox-caption">Needle Master Tattoo / Selected Work</div>
+  </div>
+
+  <script>
+    const whatsappUrl = `https://wa.me/${BUSINESS.whatsappNumber}?text=${encodeURIComponent(BUSINESS.whatsappMessage)}`;
+    document.querySelectorAll('.whatsapp-link').forEach(link => link.href = whatsappUrl);
+
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', isOpen);
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    const lightbox = document.querySelector('.lightbox');
+    const lightboxImage = lightbox.querySelector('img');
+    const closeLightbox = () => {
+      lightbox.classList.remove('open');
+      document.body.classList.remove('no-scroll');
+      lightboxImage.src = '';
+    };
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const image = item.querySelector('img');
+        lightboxImage.src = image.src;
+        lightboxImage.alt = image.alt;
+        lightbox.classList.add('open');
+        document.body.classList.add('no-scroll');
+      });
+    });
+    document.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', event => { if (event.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox(); });
+  </script>
+</body>
+</html>
